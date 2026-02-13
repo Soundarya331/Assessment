@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Assessment" default="jar" basedir=".">
+
+    <!-- ===== Properties ===== -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="jar.dir" value="${build.dir}/jar"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="main.class" value="com.digitalhealthcare.DriverClass"/>
+
+    <!-- ===== Clean ===== -->
+	<target name="clean">
+	    <delete dir="build" failonerror="false"/>
+	</target>
+
+	
+	<target name="init">
+		    <mkdir dir="${lib.dir}"/>
+		</target>
+
+    <!-- ===== Compile ===== -->
+    <target name="compile" depends="clean">
+        <mkdir dir="${classes.dir}"/>
+
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               debug="true">
+            <!--<classpath>
+                <fileset dir="${lib.dir}" includes="*.jar"/>
+            </classpath>-->
+        </javac>
+    </target>
+
+    <!-- ===== JAR ===== -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${jar.dir}"/>
+
+        <jar destfile="${jar.dir}/MyHealthCareProject.jar" basedir="${classes.dir}">
+        	<zipgroupfileset dir="${lib.dir}" includes="*.jar"/>
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+</project>
